@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends &amp; Family App Store</title>
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./hub-icon-192.png" />
+  <link rel="apple-touch-icon" href="./hub-icon-512.png" />
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #1E293B;
+      --surface-hover: #263349;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1E293B 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.16);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .icon-leanne {
+      background: linear-gradient(180deg, #F97316 0%, #F97316 46%, #FFFFFF 46%, #FFFFFF 54%, #65A30D 54%, #65A30D 100%);
+      color: #FFFFFF;
+      font-family: Georgia, serif;
+      font-style: italic;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    .icon-nana {
+      background: #9E3B1E;
+      color: #FEF3C7;
+      font-size: 26px;
+    }
+    .icon-chris {
+      background: #EAB308;
+      color: #1E293B;
+      border: 2px solid #CA8A04;
+      font-size: 24px;
+    }
+    .icon-hub {
+      background: #2563EB;
+      color: #EFF6FF;
+      font-size: 24px;
+    }
+    .card h2 {
+      margin: 0 0 2px;
+      font-size: 18px;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: #CBD5E1;
+      line-height: 1.45;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: #F97316;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #EA580C; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      color: #E2E8F0;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.14); }
+    .install-tip {
+      margin-top: 26px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .install-tip strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">Private App Hub</div>
+      <h1>Friends &amp; Family App Store</h1>
+      <p class="subtitle">Tap any custom web app below to open it, then choose <strong>Add to Home Screen / Install</strong> for a full-screen standalone app.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <div class="app-icon icon-leanne">L</div>
+            <div>
+              <h2>Leanne's Wellness Helper</h2>
+              <div class="tag">Daily Check-In &bull; Gentle Coach &bull; Supplements</div>
+            </div>
+          </div>
+          <p class="desc">Personal wellness check-ins, supplement tracking, and supportive coaching built for Leanne.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/leannes-wellness-helper/">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/leannes-wellness-helper/', this)">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <div class="app-icon icon-nana">&#129383;</div>
+            <div>
+              <h2>Nana's Kitchen</h2>
+              <div class="tag">Recipes &bull; Timers &bull; Kitchen Helper</div>
+            </div>
+          </div>
+          <p class="desc">Easy-to-read family recipes, cooking helpers, and quick kitchen tools designed for Nana.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/nanas-kitchen/">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/nanas-kitchen/', this)">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <div class="app-icon icon-chris">&#129521;</div>
+            <div>
+              <h2>Chris's Brick Vault</h2>
+              <div class="tag">Custom Edition &bull; Set #0001</div>
+            </div>
+          </div>
+          <p class="desc">Track sets, minifigures, wishlists, and builds in Chris's personal brick collection vault.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/chris-brick-vault/">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/chris-brick-vault/', this)">Copy Link</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <div class="app-icon icon-hub">&#9889;</div>
+            <div>
+              <h2>Project &amp; Deal Command Center</h2>
+              <div class="tag">Tailnet Only &bull; UM760 Server</div>
+            </div>
+          </div>
+          <p class="desc">BOM component tracker and automated deal watcher (requires Tailscale active on device).</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://desktop-ufha3fc.tail1f7872.ts.net/">Open Hub</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://desktop-ufha3fc.tail1f7872.ts.net/', this)">Copy Link</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="install-tip">
+      <strong>How to Install Any App Without a Browser Bar:</strong><br />
+      &bull; <strong>Android (Chrome):</strong> Open the app &rarr; tap <strong>&#8942;</strong> (top right) &rarr; <strong>Add to Home screen</strong> &rarr; <strong>Install</strong>.<br />
+      &bull; <strong>iPhone / iPad (Safari):</strong> Open the app &rarr; tap <strong>Share</strong> (square with arrow) &rarr; <strong>Add to Home Screen</strong>.
+    </div>
+  </div>
+
+  <script>
+    function copyLink(url, btn) {
+      navigator.clipboard.writeText(url).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+</body>
+</html>
