@@ -103,6 +103,11 @@
       font-style: italic;
       text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
+    .icon-golf {
+      background: linear-gradient(135deg, #065f46, #10b981);
+      color: #FFFFFF;
+      font-size: 26px;
+    }
     .icon-nana {
       background: #9E3B1E;
       color: #FEF3C7;
@@ -193,14 +198,15 @@
           <p class="desc">Personal wellness check-ins, supplement tracking, and supportive coaching built for Leanne.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/leannes-wellness-helper/">Open App</a>
-          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/leannes-wellness-helper/', this)">Copy Link</button>
+          <a class="btn btn-primary" href="https://github.io">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://github.io', this)">Copy Link</button>
         </div>
       </div>
+
       <div class="card">
         <div>
           <div class="card-top">
-            <div class="app-icon" style="background: linear-gradient(135deg, #065f46, #10b981);">⛳</div>
+            <div class="app-icon icon-golf">⛳</div>
             <div>
               <h2>Amen Corner Golf Sim</h2>
               <div class="tag">3D Simulator &bull; Phone Tracker &bull; Multiplayer</div>
@@ -209,17 +215,15 @@
           <p class="desc">Zero-subscription 3D golf simulator featuring Amen Corner, 18-hole championship courses, and live phone camera ball tracking.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.io">Open App</a>
-          <button class="btn btn-secondary" onclick="copyLink('https://github.io', this)">Copy Link</button>
-        </div>
-          <button class="btn btn-secondary" onclick="copyLink('https://github.io', this)">Copy link</button>
+          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/golf-sim/">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/golf-sim/', this)">Copy Link</button>
         </div>
       </div>
 
       <div class="card">
         <div>
           <div class="card-top">
-            <div class="app-icon icon-nana">&#129383;</div>
+            <div class="app-icon icon-nana">🥧</div>
             <div>
               <h2>Nana's Kitchen</h2>
               <div class="tag">Recipes &bull; Timers &bull; Kitchen Helper</div>
@@ -228,15 +232,15 @@
           <p class="desc">Easy-to-read family recipes, cooking helpers, and quick kitchen tools designed for Nana.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/nanas-kitchen/">Open App</a>
-          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/nanas-kitchen/', this)">Copy Link</button>
+          <a class="btn btn-primary" href="https://github.io">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://github.io', this)">Copy Link</button>
         </div>
       </div>
 
       <div class="card">
         <div>
           <div class="card-top">
-            <div class="app-icon icon-chris">&#129521;</div>
+            <div class="app-icon icon-chris">🧱</div>
             <div>
               <h2>Chris's Brick Vault</h2>
               <div class="tag">Custom Edition &bull; Set #0001</div>
@@ -245,15 +249,15 @@
           <p class="desc">Track sets, minifigures, wishlists, and builds in Chris's personal brick collection vault.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://toyotaroscoe-tech.github.io/chris-brick-vault/">Open App</a>
-          <button class="btn btn-secondary" onclick="copyLink('https://toyotaroscoe-tech.github.io/chris-brick-vault/', this)">Copy Link</button>
+          <a class="btn btn-primary" href="https://github.io">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('https://github.io', this)">Copy Link</button>
         </div>
       </div>
 
       <div class="card">
         <div>
           <div class="card-top">
-            <div class="app-icon icon-hub">&#9889;</div>
+            <div class="app-icon icon-hub">⚡</div>
             <div>
               <h2>Project &amp; Deal Command Center</h2>
               <div class="tag">Tailnet Only &bull; UM760 Server</div>
@@ -262,16 +266,14 @@
           <p class="desc">BOM component tracker and automated deal watcher (requires Tailscale active on device).</p>
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="https://desktop-ufha3fc.tail1f7872.ts.net/">Open Hub</a>
-          <button class="btn btn-secondary" onclick="copyLink('https://desktop-ufha3fc.tail1f7872.ts.net/', this)">Copy Link</button>
+          <a class="btn btn-primary" href="http://um760:8080">Open App</a>
+          <button class="btn btn-secondary" onclick="copyLink('http://um760:8080', this)">Copy Link</button>
         </div>
       </div>
     </div>
 
     <div class="install-tip">
-      <strong>How to Install Any App Without a Browser Bar:</strong><br />
-      &bull; <strong>Android (Chrome):</strong> Open the app &rarr; tap <strong>&#8942;</strong> (top right) &rarr; <strong>Add to Home screen</strong> &rarr; <strong>Install</strong>.<br />
-      &bull; <strong>iPhone / iPad (Safari):</strong> Open the app &rarr; tap <strong>Share</strong> (square with arrow) &rarr; <strong>Add to Home Screen</strong>.
+      <strong>How to Install on Android / iPhone:</strong> Open an app above in Chrome or Safari, tap the browser menu (<strong>⋮</strong> or <strong>Share</strong>), and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.
     </div>
   </div>
 
@@ -279,12 +281,12 @@
     function copyLink(url, btn) {
       navigator.clipboard.writeText(url).then(() => {
         const orig = btn.textContent;
-        btn.textContent = "Copied!";
+        btn.textContent = 'Copied!';
         setTimeout(() => { btn.textContent = orig; }, 1600);
       });
     }
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js");
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
